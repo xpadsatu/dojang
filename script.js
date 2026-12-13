@@ -32,8 +32,8 @@ import {
      ========================================================= */
   const DEFAULT_SABEUM_ACCOUNTS = [
     {
-      username: "sabeum",
-      password: "samparaja2026",
+      username: "sabeum1",
+      password: "sabeum1",
       nama: "Sabeum Nim M. Ridwan, S.Pd.",
       peran: "Pelatih Utama"
     }
@@ -483,6 +483,24 @@ import {
   ];
 
   const BELT_ORDER = ["Putih", "Kuning", "Hijau", "Biru", "Merah", "Hitam"];
+  const BELT_SORT_RANK = {
+    Hitam: 0,
+    Merah: 1,
+    Biru: 2,
+    Hijau: 3,
+    Kuning: 4,
+    Putih: 5
+  };
+
+  const sortAnggotaList = (list) => {
+    if (!Array.isArray(list)) return [];
+    return [...list].sort((a, b) => {
+      const rankA = BELT_SORT_RANK[a?.sabuk] ?? 99;
+      const rankB = BELT_SORT_RANK[b?.sabuk] ?? 99;
+      if (rankA !== rankB) return rankA - rankB;
+      return String(a?.nama || "").localeCompare(String(b?.nama || ""), "id", { sensitivity: "base" });
+    });
+  };
   const BELT_DETAIL_MAP = {
     Putih: "Putih Dasar",
     Kuning: "Kuning Polos",
@@ -861,9 +879,19 @@ import {
 
   let DOJANG_CONTENT = loadDojangContent();
 
+  const normalizeSabeumAccounts = (list) => {
+    const valid = Array.isArray(list) && list.length ? list : JSON.parse(JSON.stringify(DEFAULT_SABEUM_ACCOUNTS));
+    return valid.map((acc) => {
+      if (acc && acc.username === "sabeum" && acc.password === "samparaja2026") {
+        return { ...acc, username: "sabeum1", password: "sabeum1" };
+      }
+      return acc;
+    });
+  };
+
   const loadSabeumAccounts = () => {
     const list = loadList(STORAGE_ACCOUNTS_KEY, DEFAULT_SABEUM_ACCOUNTS);
-    return list.length ? list : JSON.parse(JSON.stringify(DEFAULT_SABEUM_ACCOUNTS));
+    return normalizeSabeumAccounts(list);
   };
 
   let sabeumAccounts = loadSabeumAccounts();
@@ -884,7 +912,7 @@ import {
   };
 
   let sabeumProfile = loadSabeumProfile();
-  let anggotaList = loadList(STORAGE_ANGGOTA_KEY, DEFAULT_ANGGOTA, true);
+  let anggotaList = sortAnggotaList(loadList(STORAGE_ANGGOTA_KEY, DEFAULT_ANGGOTA, true));
   let galeriList = loadList(STORAGE_GALERI_KEY, DEFAULT_GALERI, true);
   let hasIdbData = false;
 
@@ -1578,17 +1606,19 @@ import {
     const kat = filterKategori?.value || "all";
     const status = filterStatus?.value || "all";
 
-    return anggotaList.filter((m) => {
-      const matchesQ =
-        !q ||
-        m.nama.toLowerCase().includes(q) ||
-        m.id.toLowerCase().includes(q) ||
-        m.kecamatan.toLowerCase().includes(q);
-      const matchesSabuk = sabuk === "all" || m.sabuk === sabuk;
-      const matchesKat = kat === "all" || m.kategori === kat;
-      const matchesStatus = status === "all" || m.status === status;
-      return matchesQ && matchesSabuk && matchesKat && matchesStatus;
-    });
+    return sortAnggotaList(
+      anggotaList.filter((m) => {
+        const matchesQ =
+          !q ||
+          m.nama.toLowerCase().includes(q) ||
+          m.id.toLowerCase().includes(q) ||
+          m.kecamatan.toLowerCase().includes(q);
+        const matchesSabuk = sabuk === "all" || m.sabuk === sabuk;
+        const matchesKat = kat === "all" || m.kategori === kat;
+        const matchesStatus = status === "all" || m.status === status;
+        return matchesQ && matchesSabuk && matchesKat && matchesStatus;
+      })
+    );
   };
 
   const renderBeltDistribution = (list) => {
@@ -1832,7 +1862,7 @@ import {
     DOJANG_CONTENT = mergeDojangContent(null);
     sabeumAccounts = JSON.parse(JSON.stringify(DEFAULT_SABEUM_ACCOUNTS));
     sabeumProfile = loadSabeumProfile(DEFAULT_SABEUM_PROFILE);
-    anggotaList = JSON.parse(JSON.stringify(DEFAULT_ANGGOTA));
+    anggotaList = sortAnggotaList(JSON.parse(JSON.stringify(DEFAULT_ANGGOTA)));
     galeriList = JSON.parse(JSON.stringify(DEFAULT_GALERI));
     applyLiveContentToDom();
     renderSabeumSpotlight();
@@ -2111,9 +2141,11 @@ import {
     else hasIdbData = true;
     if (snapshot.content) DOJANG_CONTENT = mergeDojangContent(snapshot.content);
     if (snapshot.sabeum) sabeumProfile = loadSabeumProfile(snapshot.sabeum);
-    if (Array.isArray(snapshot.anggota)) anggotaList = snapshot.anggota;
+    if (Array.isArray(snapshot.anggota)) anggotaList = sortAnggotaList(snapshot.anggota);
     if (Array.isArray(snapshot.galeri)) galeriList = snapshot.galeri;
-    if (Array.isArray(snapshot.accounts) && snapshot.accounts.length) sabeumAccounts = snapshot.accounts;
+    if (Array.isArray(snapshot.accounts) && snapshot.accounts.length) {
+      sabeumAccounts = normalizeSabeumAccounts(snapshot.accounts);
+    }
     if (fromCloud) {
       persistLocalOnly({
         version: snapshot.version || 2,
@@ -3230,27 +3262,13 @@ import {
 
   // ---- Sabeum Login Modal ----
   function openSabeumLoginModal() {
-    const isDefaultDemo =
-      sabeumAccounts[0] &&
-      sabeumAccounts[0].username === "sabeum" &&
-      sabeumAccounts[0].password === "samparaja2026";
     openModalWithHtml(`
       <h3 class="modal-title" id="modalTitle">Login Akun Sabeum</h3>
       <p class="modal-subtitle">Masuk sebagai Sabeum untuk mengelola foto, anggota, profil, program, jadwal, dan seluruh isi website.</p>
-      ${
-        isDefaultDemo
-          ? `<div class="login-hint-box" style="margin-bottom:14px;">
-               <strong>Akun Demo Bawaan:</strong> Username <code>sabeum</code> · Password <code>samparaja2026</code>
-               <div style="margin-top:8px;">
-                 <button type="button" class="quick-chip" id="fillDemoLoginBtn">Isi Akun Demo Otomatis</button>
-               </div>
-             </div>`
-          : ""
-      }
       <form id="formLoginSabeum" class="modal-form">
         <div class="form-field">
           <label for="loginUsername">Username Sabeum</label>
-          <input id="loginUsername" type="text" required placeholder="sabeum" autocomplete="username" />
+          <input id="loginUsername" type="text" required placeholder="Masukkan username" autocomplete="username" />
         </div>
         <div class="form-field">
           <label for="loginPassword">Kata Sandi</label>
@@ -3260,13 +3278,6 @@ import {
         <button type="submit" class="btn-primary full-width">Masuk sebagai Sabeum</button>
       </form>
     `);
-
-    document.getElementById("fillDemoLoginBtn")?.addEventListener("click", () => {
-      const u = document.getElementById("loginUsername");
-      const p = document.getElementById("loginPassword");
-      if (u) u.value = sabeumAccounts[0].username;
-      if (p) p.value = sabeumAccounts[0].password;
-    });
 
     document.getElementById("formLoginSabeum")?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -4081,9 +4092,11 @@ import {
               }
               if (data.content) DOJANG_CONTENT = mergeDojangContent(data.content);
               if (data.sabeum) sabeumProfile = loadSabeumProfile(data.sabeum);
-              if (Array.isArray(data.anggota)) anggotaList = data.anggota;
+              if (Array.isArray(data.anggota)) anggotaList = sortAnggotaList(data.anggota);
               if (Array.isArray(data.galeri)) galeriList = data.galeri;
-              if (Array.isArray(data.accounts) && data.accounts.length) sabeumAccounts = data.accounts;
+              if (Array.isArray(data.accounts) && data.accounts.length) {
+                sabeumAccounts = normalizeSabeumAccounts(data.accounts);
+              }
               persistAll();
               applyLiveContentToDom();
               renderSabeumSpotlight();
@@ -4397,9 +4410,10 @@ import {
         if (idx >= 0) anggotaList[idx] = payload;
         showToast(`Data ${payload.nama} diperbarui.`);
       } else {
-        anggotaList.unshift(payload);
+        anggotaList.push(payload);
         showToast(`Anggota ${payload.nama} (${payload.id}) ditambahkan.`);
       }
+      anggotaList = sortAnggotaList(anggotaList);
       saveAnggota();
       renderAnggota(true);
       closeModal();
