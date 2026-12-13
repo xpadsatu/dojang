@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dojang Taekwondo SAMPARAJA — Kabupaten Bima, NTB</title>
+  <meta
+    name="description"
+    content="Website resmi Dojang Taekwondo SAMPARAJA Kabupaten Bima, NTB. Program latihan terstruktur, data Sabeum bersertifikat Kukkiwon &amp; PBTI, serta direktori anggota dojang."
+  />
+  <link rel="icon" type="image/png" href="logo-stc.png" />
+
+  <!-- Plus Jakarta Sans (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda Dojang Taekwondo SAMPARAJA">
+        <img src="logo-stc.png" alt="Logo Samparaja Taekwondo Club" class="brand-logo w-9 h-9 md:w-10 md:h-10 rounded-full object-contain shadow-sm" />
+        <div class="brand-text">
+          <span class="brand-name">SAMPARAJA</span>
+          <span class="brand-loc">BIMA · NTB</span>
+        </div>
+      </a>
+
+      <nav class="nav-center" aria-label="Navigasi Utama">
+        <a href="#program" class="nav-link">Program</a>
+        <a href="#sabeum" class="nav-link">Sabeum</a>
+        <a href="#anggota" class="nav-link">Anggota</a>
+        <a href="#galeri" class="nav-link">Galeri</a>
+
+        <div class="nav-dropdown" data-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger"
+            aria-expanded="false"
+            aria-controls="dropdown-tentang"
+          >
+            <span>Tentang</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="dropdown-tentang" role="menu">
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-profil">
+              <strong>Profil Dojang</strong>
+              <span>Sejarah &amp; visi pembinaan Taekwondo di Kab. Bima</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-prestasi">
+              <strong>Prestasi NTB</strong>
+              <span>Rekam jejak medali Kejurda &amp; Porprov NTB</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-prinsip">
+              <strong>5 Prinsip Taekwondo</strong>
+              <span>Ye-Ui, Yom-Chi, In-Nae, Guk-Gi, Baekjul Boolgool</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-lokasi">
+              <strong>Lokasi Latihan</strong>
+              <span>Kecamatan Woha, Kabupaten Bima, NTB</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" data-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-trigger"
+            aria-expanded="false"
+            aria-controls="dropdown-info"
+          >
+            <span>Informasi</span>
+            <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="dropdown-info" role="menu">
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-jadwal">
+              <strong>Jadwal Latihan</strong>
+              <span>Sesi Reguler, Prestasi &amp; Sparring Mingguan</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-ukt">
+              <strong>Kurikulum Sabuk / UKT</strong>
+              <span>Standar ujian kenaikan tingkat Geup &amp; Dan</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-syarat">
+              <strong>Persyaratan &amp; Biaya</strong>
+              <span>Rincian berkas &amp; pendaftaran Pra-Kadet hingga Senior</span>
+            </button>
+            <button type="button" role="menuitem" class="dropdown-item" data-open-modal="info-kontak">
+              <strong>Kontak Dojang</strong>
+              <span>Sekretariat, WhatsApp Sabeum &amp; info Bima</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-text" data-open-modal="portal">Portal Anggota</button>
+        <button type="button" class="btn-outline" id="sabeumAuthBtn" data-open-modal="login-sabeum">Login Sabeum</button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" data-lenis-prevent hidden>
+      <a href="#program" class="mobile-link">Program Latihan</a>
+      <a href="#jadwal" class="mobile-link">Jadwal &amp; Lokasi</a>
+      <a href="#sabeum" class="mobile-link">Data Sabeum</a>
+      <a href="#anggota" class="mobile-link">Data Anggota</a>
+      <a href="#tentang" class="mobile-link">Tentang Dojang</a>
+      <a href="#galeri" class="mobile-link">Galeri Dokumentasi</a>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn-outline full-width" data-open-modal="portal">Portal Anggota</button>
+        <button type="button" class="btn-primary full-width" id="mobileSabeumAuthBtn" data-open-modal="login-sabeum">Login Sabeum</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Sabeum Mode Bar (Hanya muncul saat Sabeum login) -->
+  <div class="sabeum-admin-bar sabeum-only" id="sabeumAdminBar" role="region" aria-label="Panel Kontrol Sabeum">
+    <div class="admin-bar-status">
+      <span class="counter-dot"></span>
+      <span id="activeSabeumLabel">Mode Sabeum Aktif</span>
+    </div>
+    <div class="admin-bar-actions">
+      <button type="button" class="admin-chip-btn" data-open-modal="cms-hero">Kelola Website</button>
+      <button type="button" class="admin-chip-btn" data-open-modal="edit-sabeum">Edit Sabeum</button>
+      <button type="button" class="admin-chip-btn" data-open-modal="add-anggota">+ Anggota</button>
+      <button type="button" class="admin-chip-btn" data-open-modal="add-galeri">+ Upload Foto</button>
+      <button type="button" class="admin-chip-btn" data-open-modal="cms-akun">Backup &amp; Akun</button>
+      <button type="button" class="admin-chip-btn is-logout" id="sabeumLogoutBtn">Keluar</button>
+    </div>
+  </div>
+
+  <main id="beranda">
+    <!-- Hero Section (Reference Asymmetric Layout) -->
+    <section class="hero" aria-label="Hero Dojang Taekwondo SAMPARAJA">
+      <div class="hero-artwork-wrap" id="heroParallax">
+        <img
+          id="heroArtworkImg"
+          src="assets/hero-samparaja-3d.png"
+          alt="Ilustrasi 3D studio elemen Taekwondo Dojang SAMPARAJA termasuk tendangan tinggi, simpul sabuk hitam, dan lambang Taegeuk"
+          class="hero-artwork"
+        />
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-kicker" id="heroKickerText" data-split-words="hero">
+          Disiplin, hormat, dan<br />
+          prestasi dari Kabupaten Bima.
+        </p>
+
+        <h1 class="hero-title" id="heroTitleText" data-split-words="hero">
+          Dojang Taekwondo<br />
+          SAMPARAJA<br />
+          Kabupaten Bima.
+        </h1>
+
+        <div class="hero-cta-block" id="heroCtaBlock">
+          <p class="hero-subtitle" id="heroSubtitleText">
+            Membina generasi atlet Taekwondo berkarakter,<br />
+            berstandar Kukkiwon &amp; PBTI di Bima, NTB.
+          </p>
+          <div class="hero-btn-row">
+            <button type="button" class="btn-primary" data-open-modal="daftar">
+              Daftar Latihan
+            </button>
+            <a href="#anggota" class="btn-outline hero-secondary-btn">
+              Direktori Anggota
+            </a>
+            <button type="button" class="btn-outline hero-secondary-btn sabeum-only" data-open-modal="cms-hero">
+              Edit Hero
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="stats-strip" aria-label="Statistik Dojang SAMPARAJA">
+      <div class="container">
+        <div class="stats-grid" data-stagger-group>
+          <button type="button" class="stat-item stat-clickable" data-open-modal="info-profil">
+            <div class="stat-value"><span class="count-num" id="statVal0" data-target="2016">2016</span><span id="statSuf0"></span></div>
+            <div class="stat-label" id="statLbl0">Tahun Berdiri di Kab. Bima</div>
+          </button>
+          <button type="button" class="stat-item stat-clickable" data-scroll-to="#anggota">
+            <div class="stat-value"><span class="count-num" id="statVal1" data-target="142">142</span><span id="statSuf1">+</span></div>
+            <div class="stat-label" id="statLbl1">Anggota Aktif Terdaftar</div>
+          </button>
+          <button type="button" class="stat-item stat-clickable" data-scroll-to="#sabeum">
+            <div class="stat-value"><span class="count-num" id="statVal2" data-target="14">14</span><span id="statSuf2">+</span></div>
+            <div class="stat-label" id="statLbl2">Tahun Pengalaman Sabeum</div>
+          </button>
+          <button type="button" class="stat-item stat-clickable" data-open-modal="info-prestasi">
+            <div class="stat-value"><span class="count-num" id="statVal3" data-target="48">48</span><span id="statSuf3">+</span></div>
+            <div class="stat-label" id="statLbl3">Medali Kejurda &amp; Porprov NTB</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Latihan & Jadwal -->
+    <section class="section program-section" id="program">
+      <div class="parallax-orb orb-blush orb-right" data-parallax-orb="28" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-split-words>Program latihan terstruktur untuk setiap jenjang.</h2>
+            <p class="section-lead">
+              Dari pengenalan dasar anak usia dini hingga pemusatan latihan atlet Kyorugi dan Poomsae Kabupaten Bima.
+            </p>
+          </div>
+          <div class="program-head-right">
+            <button type="button" class="active-counter is-clickable" data-open-modal="info-pbti">
+              <span class="counter-dot"></span>
+              <span>Terdaftar resmi di <strong>Pengkab PBTI Bima</strong></span>
+            </button>
+            <button type="button" class="btn-primary sabeum-only" data-open-modal="cms-program">Edit Program &amp; Jadwal</button>
+          </div>
+        </div>
+
+        <div class="programs-grid" id="programsGrid" data-stagger-group data-lenis-prevent>
+          <article class="program-card prog-pastel-1 is-clickable" role="button" tabindex="0" data-program-detail="prakadet" data-program-cat="prakadet">
+            <div class="card-top">
+              <div class="app-badge badge-coral" aria-hidden="true">PK</div>
+              <span class="tag-pill">Usia 6–11 Tahun</span>
+            </div>
+            <h3>Kelas Pra-Kadet &amp; Dasar</h3>
+            <p>Membangun koordinasi motorik, kelenturan, disiplin adab dojang, kuda-kuda dasar (Seogi), serta tendangan fundamental.</p>
+            <div class="card-meta">
+              <span class="program-belt-pill">Sabuk Putih – Hijau</span>
+              <div class="program-actions">
+                <button type="button" class="btn-mini" data-program-detail="prakadet">Kurikulum</button>
+                <button type="button" class="link-action" data-open-modal="daftar" data-program="Pra-Kadet &amp; Dasar">Pilih Program</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card prog-pastel-2 is-clickable" role="button" tabindex="0" data-program-detail="kadet" data-program-cat="kadet">
+            <div class="card-top">
+              <div class="app-badge badge-emerald" aria-hidden="true">KJ</div>
+              <span class="tag-pill">Usia 12–17 Tahun</span>
+            </div>
+            <h3>Kelas Kadet &amp; Junior</h3>
+            <p>Pendalaman kombinasi teknik tendangan, penguasaan jurus Taegeuk 4–8, strategi bertanding, dan persiapan Ujian Kenaikan Tingkat.</p>
+            <div class="card-meta">
+              <span class="program-belt-pill">Sabuk Biru – Merah</span>
+              <div class="program-actions">
+                <button type="button" class="btn-mini" data-program-detail="kadet">Kurikulum</button>
+                <button type="button" class="link-action" data-open-modal="daftar" data-program="Kadet &amp; Junior">Pilih Program</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card prog-pastel-3 is-highlighted is-clickable" role="button" tabindex="0" data-program-detail="kyorugi" data-program-cat="kyorugi">
+            <div class="card-top">
+              <div class="app-badge badge-indigo" aria-hidden="true">KY</div>
+              <span class="tag-pill is-purple">Tim Inti Pelatkab</span>
+            </div>
+            <h3>Prestasi Kyorugi (Tarung)</h3>
+            <p>Program intensif atlet proyeksi Kejurda NTB, Popda, dan Porprov. Fokus pada kecepatan reaksi, footwork, VO2max, dan taktik Protector Scoring.</p>
+            <div class="card-meta">
+              <span class="program-belt-pill">Seleksi / Sabuk Biru+</span>
+              <div class="program-actions">
+                <button type="button" class="btn-mini" data-program-detail="kyorugi">Kurikulum</button>
+                <button type="button" class="link-action" data-open-modal="daftar" data-program="Prestasi Kyorugi">Pilih Program</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="program-card prog-pastel-4 is-clickable" role="button" tabindex="0" data-program-detail="poomsae" data-program-cat="poomsae">
+            <div class="card-top">
+              <div class="app-badge badge-plum" aria-hidden="true">PS</div>
+              <span class="tag-pill">Presisi &amp; Seni Jurus</span>
+            </div>
+            <h3>Kelas Poomsae &amp; Sabuk Hitam</h3>
+            <p>Penyempurnaan akurasi sudut, keseimbangan, ritme tenaga (Kihap &amp; Ki-hap), serta persiapan sertifikasi DAN I–III Kukkiwon.</p>
+            <div class="card-meta">
+              <span class="program-belt-pill">Taegeuk &amp; Koryo</span>
+              <div class="program-actions">
+                <button type="button" class="btn-mini" data-program-detail="poomsae">Kurikulum</button>
+                <button type="button" class="link-action" data-open-modal="daftar" data-program="Poomsae &amp; Sabuk Hitam">Pilih Program</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Jadwal & Lokasi Latihan -->
+        <div class="schedule-wrap" id="jadwal">
+          <div class="schedule-header">
+            <div>
+              <h3 class="schedule-title" id="scheduleTitleText" data-split-words>Waktu latihan rutin di Kecamatan Woha, Kab. Bima.</h3>
+            </div>
+            <button type="button" class="location-chip is-clickable" data-open-modal="info-lokasi">
+              <span id="liveLokasiChip">📍 GOR / Lapangan Tente, Kec. Woha, Kabupaten Bima, NTB</span>
+            </button>
+          </div>
+
+          <div class="schedule-grid" id="scheduleGrid" data-stagger-group>
+            <button type="button" class="schedule-card sched-pastel-1 is-clickable" data-open-modal="daftar" data-session="Senin · Rabu · Jumat (16.00 WITA)">
+              <div class="schedule-card-head">
+                <div class="schedule-day">Senin · Rabu · Jumat</div>
+                <div class="schedule-time">16.00 – 18.00 WITA</div>
+              </div>
+              <p>Sesi Reguler (Pra-Kadet, Kadet &amp; Junior) — Teknik dasar, Taegeuk, dan kebugaran.</p>
+            </button>
+            <button type="button" class="schedule-card sched-pastel-2 is-clickable" data-open-modal="daftar" data-program="Prestasi Kyorugi" data-session="Selasa · Kamis (16.00 WITA)">
+              <div class="schedule-card-head">
+                <div class="schedule-day">Selasa · Kamis</div>
+                <div class="schedule-time">16.00 – 18.30 WITA</div>
+              </div>
+              <p>Sesi Khusus Tim Prestasi Kyorugi &amp; Poomsae — Taktik kompetisi dan drill target.</p>
+            </button>
+            <button type="button" class="schedule-card sched-pastel-3 is-clickable" data-open-modal="daftar" data-session="Minggu Pagi (07.00 WITA)">
+              <div class="schedule-card-head">
+                <div class="schedule-day">Minggu Pagi</div>
+                <div class="schedule-time">07.00 – 09.30 WITA</div>
+              </div>
+              <p>Latihan Fisik Gabungan, Sparring Evaluasi, dan Pembinaan Mental Dojang SAMPARAJA.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil Sabeum / Pelatih Utama (1 Orang - Tampilan Split Editorial) -->
+    <section class="section sabeum-section" id="sabeum">
+      <div class="parallax-orb orb-purple orb-left" data-parallax-orb="-26" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-split-words>Profil Sabeum Dojang SAMPARAJA.</h2>
+            <p class="section-lead">
+              Dibimbing langsung oleh pemegang sabuk hitam Kukkiwon berlisensi pelatih dan wasit daerah PBTI NTB.
+            </p>
+          </div>
+          <button type="button" class="btn-primary sabeum-only" data-open-modal="edit-sabeum">Edit Profil &amp; Foto Sabeum</button>
+        </div>
+
+        <div class="sabeum-spotlight" id="sabeumSpotlight"></div>
+      </div>
+    </section>
+
+    <!-- Direktori Data Anggota Dojang -->
+    <section class="section anggota-section" id="anggota">
+      <div class="parallax-orb orb-blush orb-right" data-parallax-orb="24" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-split-words>Direktori data anggota aktif Dojang SAMPARAJA.</h2>
+            <p class="section-lead">
+              Cari data murid berdasarkan nama, nomor induk anggota, tingkat sabuk, atau kecamatan di Kabupaten Bima.
+            </p>
+          </div>
+          <div class="anggota-head-actions sabeum-only">
+            <button type="button" class="btn-outline" id="resetDataBtn" hidden>Reset Data Default</button>
+            <button type="button" class="btn-outline" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="btn-primary" data-open-modal="add-anggota">+ Tambah Anggota</button>
+          </div>
+        </div>
+
+        <!-- Ringkasan & Distribusi Sabuk -->
+        <div class="roster-summary" data-stagger-group>
+          <button type="button" class="summary-kpi is-clickable" data-kpi-filter="all">
+            <span class="kpi-label">Ditampilkan / Total (Semua)</span>
+            <strong class="kpi-value" id="kpiTotal">16 / 16</strong>
+          </button>
+          <button type="button" class="summary-kpi is-clickable" data-kpi-filter="Hitam">
+            <span class="kpi-label">Pemegang Sabuk Hitam (Dan)</span>
+            <strong class="kpi-value" id="kpiDan">3</strong>
+          </button>
+          <button type="button" class="summary-kpi is-clickable" data-kpi-filter="Pelatkab">
+            <span class="kpi-label">Atlet Tim Prestasi / Pelatkab</span>
+            <strong class="kpi-value" id="kpiPelatkab">6</strong>
+          </button>
+          <div class="summary-belt-box">
+            <div class="belt-box-head">
+              <span class="kpi-label">Distribusi Tingkat Sabuk (Klik warna untuk filter)</span>
+              <span class="belt-legend-note" id="beltLegendNote">Putih · Kuning · Hijau · Biru · Merah · Hitam</span>
+            </div>
+            <div class="belt-bar" id="beltDistributionBar" aria-label="Grafik distribusi sabuk anggota"></div>
+          </div>
+        </div>
+
+        <!-- Filter & Pencarian Anggota -->
+        <div class="roster-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="anggotaSearch"
+              placeholder="Cari nama anggota, ID (SMP-2026-...), atau kecamatan (Woha, Bolo, Sape...)"
+              aria-label="Cari anggota dojang"
+            />
+          </div>
+
+          <div class="toolbar-selects">
+            <select id="filterSabuk" aria-label="Filter tingkat sabuk">
+              <option value="all">Sabuk</option>
+              <option value="Putih">Sabuk Putih</option>
+              <option value="Kuning">Sabuk Kuning</option>
+              <option value="Hijau">Sabuk Hijau</option>
+              <option value="Biru">Sabuk Biru</option>
+              <option value="Merah">Sabuk Merah</option>
+              <option value="Hitam">Sabuk Hitam (Dan)</option>
+            </select>
+
+            <select id="filterKategori" aria-label="Filter kategori usia">
+              <option value="all">Kategori</option>
+              <option value="Pra-Kadet">Pra-Kadet</option>
+              <option value="Kadet">Kadet</option>
+              <option value="Junior">Junior</option>
+              <option value="Senior">Senior</option>
+            </select>
+
+            <select id="filterStatus" aria-label="Filter status pembinaan">
+              <option value="all">Status</option>
+              <option value="Aktif">Aktif</option>
+              <option value="Pelatkab">Pelatkab</option>
+            </select>
+
+            <div class="view-switch" role="group" aria-label="Mode tampilan data anggota">
+              <button type="button" class="view-btn is-active" data-view-mode="table">Tabel</button>
+              <button type="button" class="view-btn" data-view-mode="cards">Kartu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Data Anggota -->
+        <div class="table-wrap" id="anggotaTableWrap">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th>No. Anggota</th>
+                <th>Nama Lengkap</th>
+                <th>Sabuk / Tingkat</th>
+                <th>Kategori</th>
+                <th>Asal Kecamatan</th>
+                <th>Tahun Gabung</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="anggotaTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Grid Kartu Data Anggota -->
+        <div class="anggota-cards-grid" id="anggotaCardsGrid" hidden></div>
+
+        <!-- Mobile Vertical Focus Wheel List (< 768px) -->
+        <div class="mobile-wheel-wrap" id="anggotaWheelWrap" data-lenis-prevent>
+          <div class="mobile-wheel-list" id="anggotaWheelList"></div>
+        </div>
+
+        <div class="empty-state" id="anggotaEmpty" hidden>
+          <p>Tidak ada anggota yang sesuai dengan filter pencarian saat ini.</p>
+          <button type="button" class="btn-outline" id="clearFiltersBtn">Reset Filter Pencarian</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Driven Arc Carousel: Identitas & Standar -->
+    <section class="capabilities-section arc-scroll-section" id="tentang" aria-label="Identitas dan Standar Dojang SAMPARAJA">
+      <div class="arc-sticky-stage" id="arcStickyStage">
+        <div class="parallax-orb orb-purple orb-left" data-parallax-orb="-24" aria-hidden="true"></div>
+        <div class="container arc-head-wrap">
+          <div class="section-head compact arc-section-head">
+            <div>
+              <h2 class="section-title" data-split-words>Dibangun di atas disiplin, teknik, dan data terukur.</h2>
+            </div>
+            <div class="arc-head-right">
+              <div class="arc-dots" id="arcDots" aria-label="Indikator kartu Identitas dan Standar"></div>
+              <button type="button" class="btn-primary sabeum-only" data-open-modal="cms-identitas">Edit Identitas &amp; Info</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arc-viewport" id="arcViewport">
+          <div class="arc-track" id="arcTrack">
+            <article class="bento-card arc-card arc-grad-1 is-clickable" data-open-modal="info-ukt" role="button" tabindex="0">
+              <div class="arc-card-inner">
+                <div>
+                  <div class="bento-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3L20 7V12C20 16.97 16.58 20.66 12 22C7.42 20.66 4 16.97 4 12V7L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h3>Kurikulum Resmi Kukkiwon &amp; PBTI</h3>
+                  <p>Seluruh materi latihan, tata tertib Ujian Kenaikan Tingkat (UKT), hingga penerbitan sertifikat sabuk mengacu penuh pada standar Pengurus Besar Taekwondo Indonesia dan Kukkiwon Korea.</p>
+                </div>
+                <div class="bento-metric">
+                  <strong>100%</strong>
+                  <span>tervalidasi sertifikat Geup &amp; Dan resmi</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card arc-card arc-grad-2 is-clickable" data-open-modal="info-prestasi" role="button" tabindex="0">
+              <div class="arc-card-inner">
+                <div>
+                  <div class="bento-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M8 21H16M12 17V21M6 4H18V9C18 12.31 15.31 15 12 15C8.69 15 6 12.31 6 9V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h3>Rekam Jejak Prestasi Bima</h3>
+                  <p>Aktif mengirimkan kontingen atlet terbaik pada ajang Kejurda NTB, Popda, O2SN Pelajar, hingga Porprov NTB.</p>
+                </div>
+                <div class="bento-metric">
+                  <strong id="liveBentoGoldCount">19 Emas</strong>
+                  <span>perolehan medali provinsi</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card arc-card arc-grad-3 is-clickable" data-open-modal="portal" role="button" tabindex="0">
+              <div class="arc-card-inner">
+                <div>
+                  <div class="bento-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <h3>Sistem Data Digital Dojang</h3>
+                  <p>Rekam jejak kenaikan sabuk, nomor induk anggota, dan profil Sabeum tercatat rapi untuk transparansi orang tua &amp; atlet.</p>
+                </div>
+                <div class="bento-metric">
+                  <strong>Real-time</strong>
+                  <span>sinkronisasi Kartu Anggota Digital</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card arc-card arc-grad-4 is-clickable" data-open-modal="info-prinsip" role="button" tabindex="0">
+              <div class="arc-card-inner">
+                <div>
+                  <div class="bento-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3V21M5 8L12 3L19 8M5 16L12 21L19 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h3>Lima Prinsip Taekwondo (Taekwondo Jeongsin)</h3>
+                  <p>Setiap taekwondoin SAMPARAJA dibentuk untuk menjunjung tinggi <strong>Ye-Ui</strong> (Sopan Santun), <strong>Yom-Chi</strong> (Integritas), <strong>In-Nae</strong> (Ketekunan), <strong>Guk-Gi</strong> (Pengendalian Diri), dan <strong>Baekjul Boolgool</strong> (Semangat Pantang Menyerah).</p>
+                </div>
+                <div class="bento-metric">
+                  <strong>5 Pilar</strong>
+                  <span>karakter juara Taekwondo</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Horizontal Scroll Gallery Section -->
+    <section class="gallery-section" id="galeri" aria-label="Galeri Dokumentasi Dojang SAMPARAJA">
+      <div class="gallery-pin-wrap" id="galleryPinWrap">
+        <div class="container gallery-head">
+          <div>
+            <h2 class="section-title" data-split-words>Galeri latihan, UKT, dan momen prestasi.</h2>
+          </div>
+          <div class="gallery-head-right">
+            <div class="gallery-progress-wrap" aria-hidden="true">
+              <span class="gallery-counter" id="galleryCounter">01 / 05</span>
+              <div class="gallery-progress-track">
+                <div class="gallery-progress-fill" id="galleryProgressFill"></div>
+              </div>
+            </div>
+            <button type="button" class="btn-primary sabeum-only" data-open-modal="add-galeri">+ Upload Foto</button>
+          </div>
+        </div>
+
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="galleryTrack"></div>
+        </div>
+
+        <div class="container gallery-scroll-hint">
+          <span>Gulir ke bawah untuk menelusuri dokumentasi secara horizontal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Strip -->
+    <section class="cta-strip">
+      <div class="container cta-strip-inner">
+        <div>
+          <h2 id="liveCtaTitle" data-split-words>Siap berlatih bersama keluarga besar SAMPARAJA?</h2>
+          <p id="liveCtaDesc">Daftarkan diri atau putra-putri Anda untuk sesi pengenalan (trial) gratis di Kabupaten Bima.</p>
+        </div>
+        <div class="cta-strip-actions">
+          <button type="button" class="btn-primary" data-open-modal="daftar">Daftar Latihan Sekarang</button>
+          <button type="button" class="btn-outline" data-open-modal="portal">Cek Kartu Anggota</button>
+          <button type="button" class="btn-outline sabeum-only" data-open-modal="cms-hero">Edit Teks CTA</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="site-footer" id="kontak">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#beranda" class="brand">
+          <img src="logo-stc.png" alt="Logo Samparaja Taekwondo Club" class="brand-logo footer-brand-logo rounded-full object-contain shadow-sm" />
+          <div class="brand-text">
+            <span class="brand-name">SAMPARAJA</span>
+            <span class="brand-loc">BIMA · NTB</span>
+          </div>
+        </a>
+        <p class="footer-copy" id="liveFooterAddress">
+          Dojang Taekwondo SAMPARAJA — Kompleks GOR / Lapangan Tente, Kec. Woha, Kabupaten Bima, Nusa Tenggara Barat 84171.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Direktori</h4>
+        <a href="#program">Program Latihan</a>
+        <a href="#sabeum">Data Sabeum</a>
+        <a href="#anggota">Data Anggota</a>
+        <a href="#galeri">Galeri Dojang</a>
+        <a href="#jadwal">Jadwal &amp; Lokasi</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Layanan Dojang</h4>
+        <button type="button" class="footer-btn-link" data-open-modal="daftar">Pendaftaran Murid Baru</button>
+        <button type="button" class="footer-btn-link" data-open-modal="portal">Portal Kartu Anggota</button>
+        <button type="button" class="footer-btn-link guest-only" data-open-modal="login-sabeum">Login Sabeum</button>
+        <button type="button" class="footer-btn-link sabeum-only" data-open-modal="cms-hero">Panel Kelola Website (CMS)</button>
+        <button type="button" class="footer-btn-link sabeum-only" data-open-modal="edit-sabeum">Edit Profil &amp; Foto Sabeum</button>
+        <button type="button" class="footer-btn-link sabeum-only" data-open-modal="add-anggota">Tambah Data Anggota</button>
+        <button type="button" class="footer-btn-link sabeum-only" data-open-modal="add-galeri">Upload Foto Galeri</button>
+        <button type="button" class="footer-btn-link sabeum-only" data-open-modal="cms-akun">Akun &amp; Backup Data</button>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Info Jadwal UKT &amp; Kejuaraan</h4>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="text" id="newsletterContact" placeholder="No. WhatsApp / Email Anda" required aria-label="Kontak WhatsApp atau Email" />
+          <button type="submit" class="btn-primary">Kirim</button>
+        </form>
+        <p class="newsletter-status" id="newsletterStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Dojang Taekwondo SAMPARAJA — Kabupaten Bima, NTB.</span>
+      <div class="footer-legal">
+        <button type="button" class="footer-btn-link" data-open-modal="info-ukt">Kurikulum PBTI</button>
+        <button type="button" class="footer-btn-link" data-open-modal="info-kontak">Kontak &amp; Lokasi</button>
+        <a href="#sabeum">Tim Pelatih</a>
+        <a href="#anggota">Database Anggota</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Unified Interactive Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" data-lenis-prevent hidden>
+    <div class="modal-dialog" id="modalDialog" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup jendela">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Libraries: Lenis, GSAP + ScrollTrigger, Motion -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

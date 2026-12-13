@@ -1,0 +1,33 @@
+# Sistem Operasi
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Log & File Sementara
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Lingkungan & Deployment Lokal
+.env
+.env.local
+.env.*.local
+.vercel/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Dependensi (jika suatu saat ditambahkan)
+node_modules/
